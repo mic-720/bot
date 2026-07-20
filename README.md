@@ -4,7 +4,7 @@ A local Python application that will record product prices from Amazon India and
 
 ## Phase 1 status
 
-The local SQLite database, logging, and CLI foundation are ready. URL detection, product addition, live page extraction, comparison, and the Windows launcher will be added in the following phases after real URLs are tested.
+The local SQLite database, logging, URL detection, and product addition are ready. Live page extraction, comparison, and the Windows launcher will be added in the following phases after real URLs are tested.
 
 ## Project layout
 
@@ -48,11 +48,13 @@ python -m playwright install chromium
 
 ```powershell
 python main.py init
+python main.py add "https://www.amazon.in/dp/EXAMPLE"
+python main.py add "https://www.flipkart.com/example/p/EXAMPLE"
 python main.py list
 python main.py history 1
 ```
 
-`add` and `check` are deliberately present but not active until their platform detection and tested extractors are implemented. Run `python main.py --help` to see command help.
+`add` accepts only valid Amazon India or Flipkart URLs and prevents the same normalised URL from being added twice. It uses a temporary product name until the first successful live check. `check` remains inactive until its platform extractors are tested. Run `python main.py --help` to see command help.
 
 ## Later scheduling design
 

@@ -48,6 +48,15 @@ def initialise_database(database_path: Path = DATABASE_PATH) -> None:
     with connection(database_path) as conn:
         conn.executescript(SCHEMA)
 
+def add_product(name: str, platform: str, url: str, database_path: Path = DATABASE_PATH) -> int:
+    """Save a product and return its ID. A duplicate URL raises IntegrityError."""
+    with connection(database_path) as conn:
+        cursor = conn.execute(
+            "INSERT INTO products (name, platform, url) VALUES (?, ?, ?)",
+            (name, platform, url),
+        )
+        return int(cursor.lastrowid)
+
 def list_products(database_path: Path = DATABASE_PATH) -> list[sqlite3.Row]:
     with connection(database_path) as conn:
         return conn.execute("SELECT id, name, platform, url, date_added, active FROM products ORDER BY id DESC").fetchall()
@@ -55,4 +64,3 @@ def list_products(database_path: Path = DATABASE_PATH) -> list[sqlite3.Row]:
 def price_history(product_id: int, database_path: Path = DATABASE_PATH) -> list[sqlite3.Row]:
     with connection(database_path) as conn:
         return conn.execute("SELECT product_id, price_paise, original_price_paise, availability, checked_at FROM price_history WHERE product_id = ? ORDER BY checked_at DESC", (product_id,)).fetchall()
-
