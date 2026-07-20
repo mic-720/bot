@@ -4,7 +4,7 @@ A local Python application that will record product prices from Amazon India and
 
 ## Phase 1 status
 
-The local SQLite database, logging, URL detection, and product addition are ready. Live page extraction, comparison, and the Windows launcher will be added in the following phases after real URLs are tested.
+The local SQLite database, logging, URL detection, product addition, and Amazon extractor are ready. The Amazon extractor still needs a live product-page test before it can be considered verified. Flipkart extraction, comparison, and the Windows launcher follow in later phases.
 
 ## Project layout
 
